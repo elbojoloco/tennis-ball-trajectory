@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react'
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 
 /**
  * Tennis Ball Trajectory (React + Tailwind + Canvas)
@@ -183,8 +183,8 @@ function simulateShot(input: ShotInput, toggles: PhysicsToggles): SimResult {
 function drawCourt(
   ctx: CanvasRenderingContext2D,
   isDark: boolean,
-  w: number,
-  h: number,
+  _w: number,
+  _h: number,
   x2px: (x: number) => number,
   y2px: (y: number) => number
 ) {
@@ -305,7 +305,7 @@ function drawLandingMarker(
 
     ctx.font = '12px ui-sans-serif, system-ui'
     ctx.textAlign = 'center'
-    let label =
+    const label =
       outcome.kind === 'in' ? 'IN' : outcome.kind === 'short' ? 'SHORT' : 'LONG'
     ctx.fillText(label, x, y - 14)
   }
@@ -320,7 +320,7 @@ function drawLandingMarker(
   ctx.restore()
 }
 
-function useResizeObserver(ref: React.RefObject<HTMLDivElement>) {
+function useResizeObserver(ref: React.RefObject<HTMLDivElement | null>) {
   const [size, setSize] = useState<{ width: number; height: number }>({
     width: 0,
     height: 0,
@@ -448,15 +448,24 @@ export default function TennisTrajectoryDemo() {
   const worldMaxX = COURT_LENGTH + PADDING_M
   const worldMaxY = Math.max(3.5, resA?.peakY ?? 0, resB?.peakY ?? 0) + 0.75
 
-  const x2px = (x: number) => {
-    const pad = 16 // px padding
-    return pad + ((x - worldMinX) / (worldMaxX - worldMinX)) * (width - 2 * pad)
-  }
-  const y2px = (y: number) => {
-    const pad = 12
-    const yClamped = Math.max(0, y)
-    return height - pad - (yClamped / worldMaxY) * (height - 2 * pad)
-  }
+  const x2px = useCallback(
+    (x: number) => {
+      const pad = 16 // px padding
+      return (
+        pad + ((x - worldMinX) / (worldMaxX - worldMinX)) * (width - 2 * pad)
+      )
+    },
+    [worldMinX, worldMaxX, width]
+  )
+
+  const y2px = useCallback(
+    (y: number) => {
+      const pad = 12
+      const yClamped = Math.max(0, y)
+      return height - pad - (yClamped / worldMaxY) * (height - 2 * pad)
+    },
+    [worldMaxY, height]
+  )
 
   // Draw
   useEffect(() => {
