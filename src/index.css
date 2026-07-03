@@ -1,1 +1,531 @@
 @import 'tailwindcss';
+
+:root {
+  color: #152218;
+  background: #eff7e8;
+  font-family:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  background:
+    radial-gradient(circle at top left, rgba(255, 232, 139, 0.45), transparent 30rem),
+    linear-gradient(135deg, #f8fbf0 0%, #e3f0d9 48%, #d7ebc4 100%);
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  min-height: 40px;
+  border: 0;
+  border-radius: 999px;
+  padding: 0.65rem 1rem;
+  color: #f8fff4;
+  background: #193d27;
+  box-shadow: 0 10px 24px rgba(25, 61, 39, 0.16);
+  cursor: pointer;
+  transition:
+    transform 160ms ease,
+    box-shadow 160ms ease,
+    background 160ms ease;
+}
+
+button:hover {
+  background: #235232;
+  box-shadow: 0 12px 28px rgba(25, 61, 39, 0.2);
+  transform: translateY(-1px);
+}
+
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid rgba(0, 167, 225, 0.45);
+  outline-offset: 3px;
+}
+
+.app-shell {
+  width: min(1180px, calc(100% - 28px));
+  margin: 0 auto;
+  padding: 24px 0 42px;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 20px;
+  align-items: end;
+  padding: 18px 0 14px;
+}
+
+.hero-copy {
+  max-width: 770px;
+}
+
+.eyebrow {
+  display: block;
+  margin-bottom: 0.45rem;
+  color: #48724e;
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+h1 {
+  color: #132319;
+  font-size: clamp(2.25rem, 5vw, 5.1rem);
+  line-height: 0.94;
+  max-width: 900px;
+}
+
+h2 {
+  color: #17351f;
+  font-size: clamp(1.35rem, 2vw, 2rem);
+  line-height: 1.05;
+}
+
+.hero p,
+.score-strip p,
+.physics-controls p,
+.court-note {
+  color: #4d664f;
+  line-height: 1.55;
+}
+
+.hero p {
+  max-width: 720px;
+  margin-top: 1rem;
+  font-size: 1.05rem;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.hero-actions .secondary,
+.preset-row button,
+.physics-toggle {
+  color: #193d27;
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid rgba(50, 85, 45, 0.14);
+  box-shadow: none;
+}
+
+.hero-actions .secondary:hover,
+.preset-row button:hover,
+.physics-toggle:hover {
+  background: #ffffff;
+}
+
+.score-strip,
+.visual-panel,
+.mini-court-panel,
+.physics-panel {
+  margin-top: 18px;
+  border: 1px solid rgba(45, 82, 41, 0.14);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.72);
+  box-shadow: 0 20px 60px rgba(43, 83, 40, 0.12);
+}
+
+.score-strip {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 18px;
+}
+
+.score-strip strong {
+  display: block;
+  color: #17351f;
+  font-size: 1.18rem;
+}
+
+.score-strip p {
+  max-width: 540px;
+  font-size: 0.95rem;
+}
+
+.visual-panel,
+.mini-court-panel {
+  overflow: hidden;
+}
+
+.visual-copy {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 18px 0;
+}
+
+.trajectory-svg,
+.court-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.grid-line {
+  stroke: rgba(55, 82, 51, 0.12);
+  stroke-width: 1;
+}
+
+.axis-label,
+.court-caption,
+.clearance-label,
+.top-marker-label,
+.court-note {
+  font-family: inherit;
+  font-weight: 800;
+}
+
+.axis-label,
+.court-caption {
+  fill: rgba(30, 56, 35, 0.58);
+  font-size: 13px;
+  text-anchor: middle;
+}
+
+.axis-label {
+  text-anchor: end;
+}
+
+.clearance-label {
+  font-size: 15px;
+  paint-order: stroke;
+  stroke: rgba(255, 255, 255, 0.88);
+  stroke-width: 5px;
+}
+
+.ground-line {
+  stroke: #265331;
+  stroke-linecap: round;
+  stroke-width: 4;
+}
+
+.court-line {
+  stroke: #ffffff;
+  stroke-linecap: round;
+  stroke-width: 5;
+}
+
+.service-marker {
+  stroke: rgba(255, 255, 255, 0.88);
+  stroke-linecap: round;
+  stroke-width: 3;
+}
+
+.net-post {
+  stroke: #152218;
+  stroke-linecap: round;
+  stroke-width: 6;
+}
+
+.net-band {
+  fill: #152218;
+}
+
+.summary-grid,
+.workspace-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 14px;
+}
+
+.summary-card,
+.shot-editor {
+  border: 1px solid rgba(45, 82, 41, 0.14);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.8);
+  box-shadow: 0 16px 40px rgba(43, 83, 40, 0.1);
+}
+
+.summary-card {
+  border-left-width: 5px;
+  padding: 16px;
+}
+
+.summary-topline,
+.shot-editor-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.summary-topline span {
+  display: inline-grid;
+  width: 32px;
+  height: 32px;
+  place-items: center;
+  border-radius: 50%;
+  color: #ffffff;
+  font-weight: 900;
+}
+
+.summary-topline strong {
+  color: #17351f;
+  font-size: 1.35rem;
+}
+
+dl {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 14px 0 0;
+}
+
+dt {
+  color: #668067;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+dd {
+  min-width: 0;
+  margin: 4px 0 0;
+  color: #132319;
+  font-size: 1rem;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+.shot-editor {
+  padding: 16px;
+}
+
+.shot-editor-header h2 {
+  margin-top: 2px;
+}
+
+.result-pill {
+  flex: 0 1 auto;
+  border-radius: 999px;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.82rem;
+  font-weight: 900;
+  text-align: right;
+}
+
+.result-pill.is-good {
+  color: #14532d;
+  background: #d9f99d;
+}
+
+.result-pill.is-warn {
+  color: #713f12;
+  background: #fde68a;
+}
+
+.result-pill.is-bad {
+  color: #7f1d1d;
+  background: #fecaca;
+}
+
+.preset-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.preset-row button {
+  min-height: 34px;
+  padding: 0.45rem 0.72rem;
+  font-size: 0.84rem;
+}
+
+.sliders,
+.physics-controls {
+  display: grid;
+  gap: 14px;
+  margin-top: 16px;
+}
+
+.sliders {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.slider-control {
+  display: grid;
+  gap: 8px;
+}
+
+.slider-label {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  color: #476447;
+  font-size: 0.86rem;
+  font-weight: 750;
+}
+
+.slider-label strong {
+  color: #132319;
+  font-variant-numeric: tabular-nums;
+}
+
+input[type='range'] {
+  width: 100%;
+  height: 34px;
+  margin: 0;
+  accent-color: #00a7e1;
+}
+
+.court-outline,
+.top-court-line {
+  stroke: #ffffff;
+  stroke-linecap: square;
+  stroke-width: 5;
+}
+
+.top-marker-label {
+  font-size: 19px;
+  text-anchor: middle;
+}
+
+.court-note {
+  fill: #4d664f;
+  font-size: 17px;
+}
+
+.physics-panel {
+  padding: 16px;
+}
+
+.physics-controls {
+  grid-template-columns: minmax(180px, 1fr) minmax(180px, 1fr) minmax(0, 1.4fr);
+  align-items: end;
+}
+
+.physics-controls p {
+  font-size: 0.92rem;
+}
+
+@media (max-width: 860px) {
+  .app-shell {
+    width: min(100% - 20px, 680px);
+    padding-top: 10px;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  h1 {
+    font-size: clamp(2rem, 12vw, 3.8rem);
+  }
+
+  .hero p {
+    font-size: 0.98rem;
+  }
+
+  .hero-actions {
+    justify-content: flex-start;
+  }
+
+  .score-strip,
+  .visual-copy,
+  .summary-topline,
+  .shot-editor-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .score-strip {
+    padding: 14px;
+  }
+
+  .summary-grid,
+  .workspace-grid,
+  .physics-controls {
+    grid-template-columns: 1fr;
+  }
+
+  dl {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .visual-panel {
+    overflow: hidden;
+  }
+}
+
+@media (max-width: 520px) {
+  .app-shell {
+    width: min(100% - 14px, 480px);
+    padding-bottom: 24px;
+  }
+
+  .hero {
+    padding-top: 8px;
+  }
+
+  .hero-actions,
+  .preset-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 100%;
+  }
+
+  .hero-actions button,
+  .preset-row button,
+  .physics-toggle {
+    width: 100%;
+  }
+
+  .sliders {
+    grid-template-columns: 1fr;
+  }
+
+  .summary-card,
+  .shot-editor,
+  .physics-panel {
+    padding: 14px;
+  }
+
+  dl {
+    gap: 10px;
+  }
+
+  dd {
+    font-size: 0.92rem;
+  }
+
+  .visual-copy {
+    padding: 14px 14px 0;
+  }
+
+  .mini-court-panel {
+    overflow: hidden;
+  }
+}
